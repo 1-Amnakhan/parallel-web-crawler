@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Parallel Web Crawler — OS Project</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="rootLayout">
+    <property name="spacing">
+     <number>8</number>
+    </property>
+    <property name="contentsMargins">
+     <number>10</number>
+     <number>10</number>
+     <number>10</number>
+     <number>10</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="titleRow">
+      <item>
+       <widget class="QLabel" name="lblTitle">
+        <property name="text">
+         <string>Parallel Web Crawler Dashboard</string>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>14</pointsize>
+          <weight>75</weight>
+          <bold>true</bold>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="titleSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblStatus">
+        <property name="text">
+         <string>● Idle</string>
+        </property>
+        <property name="styleSheet">
+         <string>color: gray; font-weight: bold;</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="startButton">
+        <property name="text">
+         <string>Start Crawl</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>120</width>
+          <height>32</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string>QPushButton { background: #1565C0; color: white; border-radius: 4px; padding: 6px; font-weight: bold; }
+QPushButton:hover { background: #1976D2; }
+QPushButton:disabled { background: #aaa; }</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="statsRow">
+      <item>
+       <widget class="QGroupBox" name="boxPages">
+        <property name="title"><string>Pages Crawled</string></property>
+        <property name="styleSheet">
+         <string>QGroupBox { border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; font-size: 11px; color: #666; }
+QGroupBox::title { subcontrol-origin: margin; left: 8px; }</string>
+        </property>
+        <layout class="QVBoxLayout">
+         <item>
+          <widget class="QLabel" name="lblPagesCrawled">
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet"><string>color: #1565C0; font-size: 28px; font-weight: bold;</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="boxThreads">
+        <property name="title"><string>Active Threads</string></property>
+        <property name="styleSheet">
+         <string>QGroupBox { border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; font-size: 11px; color: #666; }
+QGroupBox::title { subcontrol-origin: margin; left: 8px; }</string>
+        </property>
+        <layout class="QVBoxLayout">
+         <item>
+          <widget class="QLabel" name="lblActiveThreads">
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet"><string>color: #6A1B9A; font-size: 28px; font-weight: bold;</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="boxDupes">
+        <property name="title"><string>Duplicates</string></property>
+        <property name="styleSheet">
+         <string>QGroupBox { border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; font-size: 11px; color: #666; }
+QGroupBox::title { subcontrol-origin: margin; left: 8px; }</string>
+        </property>
+        <layout class="QVBoxLayout">
+         <item>
+          <widget class="QLabel" name="lblDuplicates">
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet"><string>color: #E65100; font-size: 28px; font-weight: bold;</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="boxErrors">
+        <property name="title"><string>Errors</string></property>
+        <property name="styleSheet">
+         <string>QGroupBox { border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; font-size: 11px; color: #666; }
+QGroupBox::title { subcontrol-origin: margin; left: 8px; }</string>
+        </property>
+        <layout class="QVBoxLayout">
+         <item>
+          <widget class="QLabel" name="lblErrors">
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet"><string>color: #C62828; font-size: 28px; font-weight: bold;</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="boxKeywords">
+        <property name="title"><string>Keywords Indexed</string></property>
+        <property name="styleSheet">
+         <string>QGroupBox { border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; font-size: 11px; color: #666; }
+QGroupBox::title { subcontrol-origin: margin; left: 8px; }</string>
+        </property>
+        <layout class="QVBoxLayout">
+         <item>
+          <widget class="QLabel" name="lblKeywords">
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+           <property name="styleSheet"><string>color: #2E7D32; font-size: 28px; font-weight: bold;</string></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="panelsRow">
+      <item>
+       <widget class="QGroupBox" name="boxURLs">
+        <property name="title"><string>Recently Crawled URLs</string></property>
+        <property name="styleSheet">
+         <string>QGroupBox { border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; }</string>
+        </property>
+        <layout class="QVBoxLayout">
+         <item>
+          <widget class="QTableWidget" name="urlTable">
+           <property name="columnCount"><number>3</number></property>
+           <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+           <property name="alternatingRowColors"><bool>true</bool></property>
+           <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+           <column><property name="text"><string>URL</string></property></column>
+           <column><property name="text"><string>Depth</string></property></column>
+           <column><property name="text"><string>Thread</string></property></column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="boxKeywordTable">
+        <property name="title"><string>Top Keywords</string></property>
+        <property name="styleSheet">
+         <string>QGroupBox { border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; }</string>
+        </property>
+        <layout class="QVBoxLayout">
+         <item>
+          <widget class="QTableWidget" name="keywordTable">
+           <property name="columnCount"><number>2</number></property>
+           <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+           <property name="alternatingRowColors"><bool>true</bool></property>
+           <column><property name="text"><string>Keyword</string></property></column>
+           <column><property name="text"><string>Count</string></property></column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="boxLog">
+      <property name="title"><string>Live Thread Log</string></property>
+      <property name="styleSheet">
+       <string>QGroupBox { border: 1px solid #ddd; border-radius: 6px; margin-top: 6px; }</string>
+      </property>
+      <layout class="QVBoxLayout">
+       <item>
+        <widget class="QTextEdit" name="logArea">
+         <property name="readOnly"><bool>true</bool></property>
+         <property name="maximumHeight"><number>160</number></property>
+         <property name="styleSheet">
+          <string>background: #1e1e1e; color: #d4d4d4; font-family: monospace; font-size: 9pt;</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+</ui>
